@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Safe, robust workaround for sandboxed iframes/environments where window.fetch has only a getter.
+      // We traverse the prototype chain to ensure we successfully write a configurable shadow setter.
+      try {
+        const nativeFetch = window.fetch;
+        let activeFetch = nativeFetch;
+        let success = false;
+        
+        // 1. Try directly on window instance
+        try {
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: () => activeFetch,
+            set: (val) => { activeFetch = val; }
+          });
+          success = true;
+        } catch (e) {}
+
+        // 2. Fallback to Window.prototype
+        if (!success) {
+          try {
+            Object.defineProperty(Window.prototype, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: () => activeFetch,
+              set: (val) => { activeFetch = val; }
+            });
+            success = true;
+          } catch (e) {}
+        }
+
+        // 3. Fallback to the direct prototype of window
+        if (!success) {
+          try {
+            const proto = Object.getPrototypeOf(window);
+            Object.defineProperty(proto, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: () => activeFetch,
+              set: (val) => { activeFetch = val; }
+            });
+            success = true;
+          } catch (e) {}
+        }
+      } catch (globalErr) {
+        console.warn("Complete fetch virtualization wrapper failed to initialize:", globalErr);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

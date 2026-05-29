@@ -1,0 +1,6 @@
+{
+  "name": "Clinical Nutrition AI & Food Database",
+  "description": "Scientific nutrition analysis, meal builder, TDEE calculations, Algerian traditional dish data, and multilingual food composition database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
